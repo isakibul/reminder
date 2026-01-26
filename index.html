@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reminder - Sakibul Islam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: "Space Grotesk", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        top: -250px;
+        right: -250px;
+        animation: float 20s infinite ease-in-out;
+      }
+
+      body::after {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.08) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        bottom: -200px;
+        left: -200px;
+        animation: float 15s infinite ease-in-out reverse;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(30px, 30px) scale(1.1);
+        }
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        width: 100%;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 700;
+        margin-bottom: 40px;
+        letter-spacing: -0.02em;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        animation: fadeInDown 0.8s ease-out;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .age-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 50px 40px;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        margin-bottom: 30px;
+        animation: fadeInUp 0.8s ease-out 0.2s backwards;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .age-display {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      .age-unit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 120px;
+      }
+
+      .age-number {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 700;
+        background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .age-label {
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        opacity: 0.9;
+      }
+
+      .subtitle {
+        margin-top: 30px;
+        font-size: 1.1rem;
+        font-weight: 400;
+        opacity: 0.95;
+        line-height: 1.6;
+        animation: fadeIn 0.8s ease-out 0.4s backwards;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 0.95;
+        }
+      }
+
+      .birthdate {
+        margin-top: 40px;
+        padding: 20px 30px;
+        background: rgba(0, 0, 0, 0.15);
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        white-space: pre-line;
+      }
+
+      .birthdate-label {
+        font-size: 0.85rem;
+        opacity: 0.8;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 500;
+      }
+
+      .birthdate-value {
+        font-size: 1.3rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+      }
+
+      @media (max-width: 600px) {
+        .age-unit {
+          min-width: 90px;
+        }
+        .age-card {
+          padding: 40px 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>How Old You Are Today?</h1>
+
+      <div class="age-card">
+        <div class="age-display" id="ageDisplay">
+          <div class="age-unit">
+            <div class="age-number" id="years">--</div>
+            <div class="age-label">Years</div>
+          </div>
+          <div class="age-unit">
+            <div class="age-number" id="months">--</div>
+            <div class="age-label">Months</div>
+          </div>
+          <div class="age-unit">
+            <div class="age-number" id="days">--</div>
+            <div class="age-label">Days</div>
+          </div>
+        </div>
+
+        <p class="subtitle">Every day is a new milestone in your journey ✨</p>
+
+        <div class="birthdate">
+          <div class="birthdate-label">Time Left Until 27 Years Old</div>
+          <div class="birthdate-value" id="countdown">Calculating...</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const birthDate = "2001-07-21";
+
+      function calculateAge(birthDate) {
+        const today = new Date();
+        const birth = new Date(birthDate);
+
+        let years = today.getFullYear() - birth.getFullYear();
+        let months = today.getMonth() - birth.getMonth();
+        let days = today.getDate() - birth.getDate();
+
+        if (days < 0) {
+          months -= 1;
+          const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+          days += lastMonth.getDate();
+        }
+
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+
+        return { years, months, days };
+      }
+
+      function calculateCountdown(birthDate, targetAge = 27) {
+        const birth = new Date(birthDate);
+        const targetYear = birth.getFullYear() + targetAge;
+        const targetDate = new Date(
+          targetYear,
+          birth.getMonth(),
+          birth.getDate(),
+        );
+
+        const now = new Date();
+        let diff = targetDate - now;
+
+        if (diff < 0) diff = 0;
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / (3600 * 24));
+        const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        return { days, hours, minutes, seconds };
+      }
+
+      function showAgeAndCountdown() {
+        const age = calculateAge(birthDate);
+        document.getElementById("years").innerText = age.years;
+        document.getElementById("months").innerText = age.months;
+        document.getElementById("days").innerText = age.days;
+
+        const countdown = calculateCountdown(birthDate);
+        document.getElementById("countdown").innerText =
+          `${countdown.days}d ${countdown.hours}h ${countdown.minutes}m ${countdown.seconds}s\n` +
+          `Use this time wisely to achieve your promises! 💪`;
+      }
+
+      showAgeAndCountdown();
+      setInterval(showAgeAndCountdown, 1000);
+    </script>
+  </body>
+</html>
