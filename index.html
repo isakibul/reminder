@@ -32,9 +32,15 @@
         overflow: hidden;
       }
 
-      body::before {
+      body::before,
+      body::after {
         content: "";
         position: absolute;
+        border-radius: 50%;
+        animation: float infinite ease-in-out;
+      }
+
+      body::before {
         width: 500px;
         height: 500px;
         background: radial-gradient(
@@ -42,15 +48,12 @@
           rgba(255, 255, 255, 0.1) 0%,
           transparent 70%
         );
-        border-radius: 50%;
         top: -250px;
         right: -250px;
-        animation: float 20s infinite ease-in-out;
+        animation-duration: 20s;
       }
 
       body::after {
-        content: "";
-        position: absolute;
         width: 400px;
         height: 400px;
         background: radial-gradient(
@@ -58,10 +61,10 @@
           rgba(255, 255, 255, 0.08) 0%,
           transparent 70%
         );
-        border-radius: 50%;
         bottom: -200px;
         left: -200px;
-        animation: float 15s infinite ease-in-out reverse;
+        animation-duration: 15s;
+        animation-direction: reverse;
       }
 
       @keyframes float {
@@ -87,18 +90,6 @@
         margin-bottom: 40px;
         letter-spacing: -0.02em;
         text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-        animation: fadeInDown 0.8s ease-out;
-      }
-
-      @keyframes fadeInDown {
-        from {
-          opacity: 0;
-          transform: translateY(-30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
       }
 
       .age-card {
@@ -109,18 +100,6 @@
         border-radius: 30px;
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
         margin-bottom: 30px;
-        animation: fadeInUp 0.8s ease-out 0.2s backwards;
-      }
-
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
       }
 
       .age-display {
@@ -164,16 +143,6 @@
         font-weight: 400;
         opacity: 0.95;
         line-height: 1.6;
-        animation: fadeIn 0.8s ease-out 0.4s backwards;
-      }
-
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 0.95;
-        }
       }
 
       .birthdate {
@@ -183,7 +152,6 @@
         border-radius: 15px;
         backdrop-filter: blur(10px);
         border: 1px solid rgba(255, 255, 255, 0.1);
-        animation: fadeInUp 0.8s ease-out 0.6s backwards;
         white-space: pre-line;
       }
 
@@ -266,7 +234,7 @@
         return { years, months, days };
       }
 
-      function calculateCountdown(birthDate, targetAge = 27) {
+      function calculateRemainingTime(birthDate, targetAge = 27) {
         const birth = new Date(birthDate);
         const targetYear = birth.getFullYear() + targetAge;
         const targetDate = new Date(
@@ -274,19 +242,26 @@
           birth.getMonth(),
           birth.getDate(),
         );
+        const today = new Date();
 
-        const now = new Date();
-        let diff = targetDate - now;
+        let years = targetDate.getFullYear() - today.getFullYear();
+        let months = targetDate.getMonth() - today.getMonth();
+        let days = targetDate.getDate() - today.getDate();
 
-        if (diff < 0) diff = 0;
+        if (days < 0) {
+          months -= 1;
+          const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+          days += lastMonth.getDate();
+        }
 
-        const totalSeconds = Math.floor(diff / 1000);
-        const days = Math.floor(totalSeconds / (3600 * 24));
-        const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
 
-        return { days, hours, minutes, seconds };
+        if (years < 0) years = months = days = 0; // Already 27+
+
+        return { years, months, days };
       }
 
       function showAgeAndCountdown() {
@@ -295,10 +270,10 @@
         document.getElementById("months").innerText = age.months;
         document.getElementById("days").innerText = age.days;
 
-        const countdown = calculateCountdown(birthDate);
+        const remaining = calculateRemainingTime(birthDate);
         document.getElementById("countdown").innerText =
-          `${countdown.days}d ${countdown.hours}h ${countdown.minutes}m ${countdown.seconds}s\n` +
-          `Use this time wisely to achieve your promises! 💪`;
+          `${remaining.years} Years, ${remaining.months} Months, ${remaining.days} Days\n` +
+          "Use this time wisely to achieve your promises! 💪";
       }
 
       showAgeAndCountdown();
