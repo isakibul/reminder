@@ -3,281 +3,438 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Reminder - Sakibul Islam</title>
+    <title>Reminder — Sakibul Islam</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
-      * {
+      *,
+      *::before,
+      *::after {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
 
+      :root {
+        --bg: #f5f3ee;
+        --ink: #1a1814;
+        --muted: #9e9a92;
+        --accent: #c8603a;
+        --line: rgba(26, 24, 20, 0.12);
+      }
+
       body {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        font-family: "Space Grotesk", sans-serif;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: #fff;
-        flex-direction: column;
-        text-align: center;
-        padding: 20px;
-        position: relative;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "DM Mono", monospace;
+        height: 100vh;
         overflow: hidden;
+        display: grid;
+        place-items: center;
+        padding: 24px;
       }
 
-      body::before,
-      body::after {
-        content: "";
-        position: absolute;
-        border-radius: 50%;
-        animation: float infinite ease-in-out;
-      }
-
-      body::before {
-        width: 500px;
-        height: 500px;
-        background: radial-gradient(
-          circle,
-          rgba(255, 255, 255, 0.1) 0%,
-          transparent 70%
-        );
-        top: -250px;
-        right: -250px;
-        animation-duration: 20s;
-      }
-
-      body::after {
-        width: 400px;
-        height: 400px;
-        background: radial-gradient(
-          circle,
-          rgba(255, 255, 255, 0.08) 0%,
-          transparent 70%
-        );
-        bottom: -200px;
-        left: -200px;
-        animation-duration: 15s;
-        animation-direction: reverse;
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translate(0, 0) scale(1);
-        }
-        50% {
-          transform: translate(30px, 30px) scale(1.1);
-        }
-      }
-
-      .container {
-        position: relative;
-        z-index: 1;
-        max-width: 800px;
+      .wrap {
         width: 100%;
+        max-width: 480px;
       }
 
-      h1 {
-        font-size: clamp(2rem, 5vw, 3.5rem);
-        font-weight: 700;
-        margin-bottom: 40px;
-        letter-spacing: -0.02em;
-        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-      }
-
-      .age-card {
-        background: rgba(255, 255, 255, 0.15);
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        padding: 50px 40px;
-        border-radius: 30px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        margin-bottom: 30px;
-      }
-
-      .age-display {
+      /* ── header ── */
+      .header {
         display: flex;
-        justify-content: center;
-        gap: 30px;
-        flex-wrap: wrap;
-        margin-top: 20px;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 26px;
+        opacity: 0;
+        animation: up 0.5s 0.1s ease forwards;
       }
 
-      .age-unit {
+      .header-name {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1rem;
+        letter-spacing: 0.03em;
+      }
+
+      .header-tag {
+        font-size: 0.72rem;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* ── age block ── */
+      .age-row {
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        min-width: 120px;
+        gap: 0;
+        margin-bottom: 26px;
       }
 
-      .age-number {
-        font-size: clamp(2.5rem, 6vw, 4rem);
-        font-weight: 700;
-        background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+      .age-cell {
+        flex: 1;
+        opacity: 0;
+        animation: up 0.5s ease forwards;
+      }
+      .age-cell:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .age-cell:nth-child(2) {
+        animation-delay: 0.3s;
+        border-left: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+        padding: 0 20px;
+      }
+      .age-cell:nth-child(3) {
+        animation-delay: 0.4s;
+        padding-left: 20px;
+      }
+
+      .age-num {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2rem, 7vw, 3.4rem);
         line-height: 1;
+        color: var(--ink);
+        display: block;
+      }
+
+      .age-lbl {
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 7px;
+        display: block;
+      }
+
+      /* ── divider ── */
+      .divider {
+        height: 1px;
+        background: var(--line);
+        margin-bottom: 20px;
+        opacity: 0;
+        animation: up 0.5s 0.5s ease forwards;
+      }
+
+      /* ── countdown ── */
+      .section-label {
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 14px;
+        opacity: 0;
+        animation: up 0.5s 0.55s ease forwards;
+      }
+
+      .countdown-row {
+        display: flex;
+        gap: 0;
         margin-bottom: 10px;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
       }
 
-      .age-label {
-        font-size: 0.9rem;
-        font-weight: 500;
+      .cd-cell {
+        flex: 1;
+        opacity: 0;
+        animation: up 0.5s ease forwards;
+      }
+      .cd-cell:nth-child(1) {
+        animation-delay: 0.6s;
+      }
+      .cd-cell:nth-child(2) {
+        animation-delay: 0.63s;
+        border-left: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+        padding: 0 18px;
+      }
+      .cd-cell:nth-child(3) {
+        animation-delay: 0.66s;
+        padding-left: 18px;
+      }
+
+      .cd-num {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.3rem, 4vw, 2rem);
+        line-height: 1;
+        color: var(--accent);
+        display: block;
+      }
+
+      .cd-lbl {
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-        opacity: 0.9;
+        color: var(--muted);
+        margin-top: 6px;
+        display: block;
       }
 
-      .subtitle {
-        margin-top: 30px;
-        font-size: 1.1rem;
-        font-weight: 400;
-        opacity: 0.95;
-        line-height: 1.6;
+      /* ── hms row ── */
+      .hms-row {
+        display: flex;
+        gap: 0;
+        margin-bottom: 22px;
+        padding-top: 14px;
+        border-top: 1px dashed var(--line);
       }
 
-      .birthdate {
-        margin-top: 40px;
-        padding: 20px 30px;
-        background: rgba(0, 0, 0, 0.15);
-        border-radius: 15px;
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        white-space: pre-line;
+      .hms-cell {
+        flex: 1;
+        opacity: 0;
+        animation: up 0.5s ease forwards;
+      }
+      .hms-cell:nth-child(1) {
+        animation-delay: 0.7s;
+      }
+      .hms-cell:nth-child(2) {
+        animation-delay: 0.73s;
+        border-left: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+        padding: 0 18px;
+      }
+      .hms-cell:nth-child(3) {
+        animation-delay: 0.76s;
+        padding-left: 18px;
       }
 
-      .birthdate-label {
-        font-size: 0.85rem;
-        opacity: 0.8;
-        margin-bottom: 8px;
+      .hms-num {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: clamp(0.85rem, 3vw, 1.2rem);
+        line-height: 1;
+        color: var(--ink);
+        display: block;
+        transition: color 0.15s;
+      }
+
+      .hms-num.tick {
+        color: var(--accent);
+      }
+
+      .hms-lbl {
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 5px;
+        display: block;
+      }
+
+      /* ── note ── */
+      .note {
+        font-size: 0.78rem;
+        color: var(--muted);
+        line-height: 1.7;
+        opacity: 0;
+        animation: up 0.5s 0.75s ease forwards;
+        border-left: 2px solid var(--accent);
+        padding-left: 14px;
+      }
+
+      /* ── footer ── */
+      .footer {
+        margin-top: 20px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        font-size: 0.65rem;
+        color: var(--muted);
         letter-spacing: 0.1em;
-        font-weight: 500;
+        text-transform: uppercase;
+        opacity: 0;
+        animation: up 0.5s 0.85s ease forwards;
       }
 
-      .birthdate-value {
-        font-size: 1.3rem;
-        font-weight: 600;
-        letter-spacing: 0.05em;
-      }
-
-      @media (max-width: 600px) {
-        .age-unit {
-          min-width: 90px;
+      /* ── animation ── */
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
         }
-        .age-card {
-          padding: 40px 25px;
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 400px) {
+        .age-cell:nth-child(2) {
+          padding: 0 16px;
+        }
+        .age-cell:nth-child(3) {
+          padding-left: 16px;
+        }
+        .cd-cell:nth-child(2) {
+          padding: 0 14px;
+        }
+        .cd-cell:nth-child(3) {
+          padding-left: 14px;
         }
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <h1>How Old You Are Today?</h1>
+    <div class="wrap">
+      <div class="header">
+        <span class="header-name">Sakibul Islam</span>
+        <span class="header-tag">Age Reminder</span>
+      </div>
 
-      <div class="age-card">
-        <div class="age-display" id="ageDisplay">
-          <div class="age-unit">
-            <div class="age-number" id="years">--</div>
-            <div class="age-label">Years</div>
-          </div>
-          <div class="age-unit">
-            <div class="age-number" id="months">--</div>
-            <div class="age-label">Months</div>
-          </div>
-          <div class="age-unit">
-            <div class="age-number" id="days">--</div>
-            <div class="age-label">Days</div>
-          </div>
+      <div class="age-row">
+        <div class="age-cell">
+          <span class="age-num" id="years">--</span>
+          <span class="age-lbl">Years</span>
         </div>
-
-        <p class="subtitle">Every day is a new milestone in your journey ✨</p>
-
-        <div class="birthdate">
-          <div class="birthdate-label">Time Left Until 27 Years Old</div>
-          <div class="birthdate-value" id="countdown">Calculating...</div>
+        <div class="age-cell">
+          <span class="age-num" id="months">--</span>
+          <span class="age-lbl">Months</span>
+        </div>
+        <div class="age-cell">
+          <span class="age-num" id="days">--</span>
+          <span class="age-lbl">Days</span>
         </div>
       </div>
+
+      <div class="divider"></div>
+
+      <p class="section-label">Time left until 27</p>
+
+      <div class="countdown-row">
+        <div class="cd-cell">
+          <span class="cd-num" id="cd-years">--</span>
+          <span class="cd-lbl">Years</span>
+        </div>
+        <div class="cd-cell">
+          <span class="cd-num" id="cd-months">--</span>
+          <span class="cd-lbl">Months</span>
+        </div>
+        <div class="cd-cell">
+          <span class="cd-num" id="cd-days">--</span>
+          <span class="cd-lbl">Days</span>
+        </div>
+      </div>
+
+      <div class="hms-row">
+        <div class="hms-cell">
+          <span class="hms-num" id="cd-hours">--</span>
+          <span class="hms-lbl">Hours</span>
+        </div>
+        <div class="hms-cell">
+          <span class="hms-num" id="cd-mins">--</span>
+          <span class="hms-lbl">Minutes</span>
+        </div>
+        <div class="hms-cell">
+          <span class="hms-num" id="cd-secs">--</span>
+          <span class="hms-lbl">Seconds</span>
+        </div>
+      </div>
+
+      <p class="note">Use this time wisely to achieve your promises.</p>
+
+      <div class="footer" id="today-date"></div>
     </div>
 
     <script>
-      const birthDate = "2001-07-21";
+      const BIRTH = "2001-07-21";
 
-      function calculateAge(birthDate) {
-        const today = new Date();
-        const birth = new Date(birthDate);
-
-        let years = today.getFullYear() - birth.getFullYear();
-        let months = today.getMonth() - birth.getMonth();
-        let days = today.getDate() - birth.getDate();
-
-        if (days < 0) {
-          months -= 1;
-          const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
-          days += lastMonth.getDate();
+      function calcAge(birth) {
+        const today = new Date(),
+          b = new Date(birth);
+        let y = today.getFullYear() - b.getFullYear();
+        let mo = today.getMonth() - b.getMonth();
+        let d = today.getDate() - b.getDate();
+        if (d < 0) {
+          mo--;
+          d += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
         }
-
-        if (months < 0) {
-          years -= 1;
-          months += 12;
+        if (mo < 0) {
+          y--;
+          mo += 12;
         }
-
-        return { years, months, days };
+        return { y, mo, d };
       }
 
-      function calculateRemainingTime(birthDate, targetAge = 27) {
-        const birth = new Date(birthDate);
-        const targetYear = birth.getFullYear() + targetAge;
-        const targetDate = new Date(
-          targetYear,
-          birth.getMonth(),
-          birth.getDate(),
+      function calcRemaining(birth, target = 27) {
+        const b = new Date(birth);
+        const td = new Date(
+          b.getFullYear() + target,
+          b.getMonth(),
+          b.getDate(),
         );
-        const today = new Date();
+        const now = new Date();
+        let totalMs = td - now;
+        if (totalMs < 0) totalMs = 0;
 
-        let years = targetDate.getFullYear() - today.getFullYear();
-        let months = targetDate.getMonth() - today.getMonth();
-        let days = targetDate.getDate() - today.getDate();
-
-        if (days < 0) {
-          months -= 1;
-          const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
-          days += lastMonth.getDate();
+        // years / months / days from date math
+        let y = td.getFullYear() - now.getFullYear();
+        let mo = td.getMonth() - now.getMonth();
+        let d = td.getDate() - now.getDate();
+        if (d < 0) {
+          mo--;
+          d += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        }
+        if (mo < 0) {
+          y--;
+          mo += 12;
+        }
+        if (y < 0) {
+          y = mo = d = 0;
         }
 
-        if (months < 0) {
-          years -= 1;
-          months += 12;
+        const sTotal = Math.floor(totalMs / 1000);
+        const h = Math.floor((sTotal % 86400) / 3600);
+        const m = Math.floor((sTotal % 3600) / 60);
+        const s = sTotal % 60;
+
+        return { y, mo, d, h, m, s };
+      }
+
+      function pad(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      let prevSec = -1;
+      function update() {
+        const age = calcAge(BIRTH);
+        document.getElementById("years").textContent = age.y;
+        document.getElementById("months").textContent = pad(age.mo);
+        document.getElementById("days").textContent = pad(age.d);
+
+        const rem = calcRemaining(BIRTH);
+        document.getElementById("cd-years").textContent = rem.y;
+        document.getElementById("cd-months").textContent = pad(rem.mo);
+        document.getElementById("cd-days").textContent = pad(rem.d);
+        document.getElementById("cd-hours").textContent = pad(rem.h);
+        document.getElementById("cd-mins").textContent = pad(rem.m);
+
+        const secEl = document.getElementById("cd-secs");
+        secEl.textContent = pad(rem.s);
+        if (rem.s !== prevSec) {
+          secEl.classList.remove("tick");
+          void secEl.offsetWidth;
+          secEl.classList.add("tick");
+          setTimeout(() => secEl.classList.remove("tick"), 200);
+          prevSec = rem.s;
         }
 
-        if (years < 0) years = months = days = 0;
-
-        return { years, months, days };
+        const now = new Date();
+        document.getElementById("today-date").textContent =
+          now.toLocaleDateString("en-US", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
       }
 
-      function showAgeAndCountdown() {
-        const age = calculateAge(birthDate);
-        document.getElementById("years").innerText = age.years;
-        document.getElementById("months").innerText = age.months;
-        document.getElementById("days").innerText = age.days;
-
-        const remaining = calculateRemainingTime(birthDate);
-        document.getElementById("countdown").innerText =
-          `${remaining.years} Years, ${remaining.months} Months, ${remaining.days} Days\n` +
-          "Use this time wisely to achieve your promises! 💪";
-      }
-
-      showAgeAndCountdown();
-      setInterval(showAgeAndCountdown, 1000);
+      update();
+      setInterval(update, 1000);
     </script>
   </body>
 </html>
